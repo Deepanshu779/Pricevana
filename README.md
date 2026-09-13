@@ -1,180 +1,275 @@
-# 💰 Pricevana
+# Pricevana — Intelligent Price Tracking & Buying Assistant
 
-> **An intelligent price-tracking and product-discovery platform that helps shoppers decide when and where to buy.**
+<p align="center">
+  <strong>Track prices. Understand trends. Buy at the right time.</strong>
+</p>
 
-🌐 **Live Demo:** https://pricevana.vercel.app/
+<p align="center">
+  Pricevana is a full-stack shopping intelligence platform that combines price tracking,<br>
+  historical analysis, lightweight machine learning, and savings discovery in one interface.
+</p>
 
-Pricevana combines web scraping, historical price analytics, machine learning, and coupon discovery into a single shopping-assistant experience. Paste a product URL from supported marketplaces and Pricevana analyzes pricing signals, estimates near-term movement, and helps identify better times to purchase.
+<p align="center">
+  <a href="https://pricevana.vercel.app/">Live Demo</a> •
+  <a href="https://github.com/Deepanshu779/Pricevana">Source Code</a> •
+  <a href="https://github.com/Deepanshu779">Developer</a>
+</p>
 
 ---
 
-## 🖼️ Project Preview
+## Overview
 
-### Smart Price Tracking
+Pricevana helps shoppers make more informed purchase decisions before buying a product online.
+
+A user can submit a supported product URL and Pricevana processes available product and pricing signals to present a practical buying view, including current pricing, historical movement, a short-term machine-learning estimate, and potential savings opportunities.
+
+The project was built as a practical demonstration of combining **web development, web scraping, data processing, REST APIs, and machine learning** into a single user-facing application.
+
+### Supported marketplaces
+
+- Amazon India
+- Flipkart
+- Myntra
+
+---
+
+## Why Pricevana?
+
+Online shopping often answers **“What is the price?”** but not necessarily **“Is this a good time to buy?”**
+
+Pricevana attempts to answer the second question by combining multiple signals rather than relying on the current listed price alone.
+
+```text
+Product URL
+     ↓
+Product & Price Signals
+     ↓
+Historical Trend Analysis
+     ↓
+Machine-Learning Forecast
+     ↓
+Buy-Timing Score
+     ↓
+Savings & Coupon Opportunities
+     ↓
+Purchase Decision
+```
+
+> **Note:** Price forecasts are estimates generated from available data and should not be considered guaranteed future prices.
+
+---
+
+## Key Features
+
+| Feature | What it does |
+| --- | --- |
+| **Product URL Analysis** | Accepts supported marketplace product links and extracts relevant product information. |
+| **Price History** | Presents historical pricing trends and helps identify previous low-price points. |
+| **7-Day Price Forecast** | Uses lightweight linear regression to estimate near-term price movement. |
+| **Buy-Timing Score** | Converts pricing signals into a simple decision-oriented indicator. |
+| **Coupon Discovery** | Surfaces available promotional opportunities and potential savings. |
+| **Savings Workspace** | Organizes deals, alerts, coupons, wallet information, and spending-related views. |
+| **Product Metadata Extraction** | Uses product metadata such as OpenGraph/Twitter image information for previews. |
+| **Responsive UI** | Provides a responsive shopping dashboard with light and dark themes. |
+| **Local + Cloud Configuration** | Supports local Flask development as well as deployed API endpoints. |
+
+---
+
+## Screenshots
+
+### Price Tracking
+
 ![Pricevana Price Tracker](./frontend/static/images/hero-price-tracker.webp)
 
 ### Smart Savings
+
 ![Pricevana Smart Savings](./frontend/static/images/smart-savings.webp)
 
 ### Browser Assistant
+
 ![Pricevana Browser Assistant](./frontend/static/images/browser-assistant.webp)
 
 ---
 
-## ✨ Key Features
+## Architecture
 
-| Feature | Description |
-| --- | --- |
-| 🌗 Dark & Light Themes | Native W3C color-scheme toggle with Sun/Moon icons, system preference detection, and zero FOUC |
-| 🔎 Product URL Analysis | Analyze product links from Amazon India, Flipkart, and Myntra |
-| 📈 Price History | Visualize historical price movement and identify previous lows |
-| 🤖 ML Price Prediction | Uses linear regression to estimate a product's near-term 7-day price trajectory |
-| 🎯 Buy-Timing Score | Dynamic gauge communicates whether the current price looks bad, stable, or good |
-| 🏷️ Coupon Discovery | Scans available promotional codes and evaluates potential savings |
-| 🖼️ Product Image Extraction | Reads product metadata such as OpenGraph/Twitter images for fast visual previews |
-| 💸 Savings Workspace | Track discounts, cashback information, notifications, and price-drop alerts |
-| 🌍 Multi-Environment Frontend | Seamlessly switches between local Flask development and production cloud endpoints |
-
----
-
-## 🧠 How It Works
+Pricevana follows a modular frontend/backend architecture.
 
 ```text
-Product URL
-    ↓
-Pricevana Frontend (Light / Dark Theme)
-    ↓
-Flask Modular REST API (Blueprints Architecture)
-    ├── Validator & Security (SSRF protection)
-    ├── Scraper Service (Selenium + Mock fallback)
-    ├── ML Engine (Linear regression forecasting)
-    └── Data Layer (Deals, coupons, gift cards, grocery index)
-    ↓
-Dynamic interactive analytics shown in dashboard
+┌──────────────────────────────┐
+│        Frontend UI           │
+│ HTML • CSS • JavaScript      │
+│ Theme • Charts • Dashboard   │
+└──────────────┬───────────────┘
+               │ REST API
+               ▼
+┌──────────────────────────────┐
+│       Flask Backend          │
+│ Application Factory          │
+│ Modular Blueprints           │
+└──────────────┬───────────────┘
+               │
+       ┌───────┼────────┐
+       ▼       ▼        ▼
+   Validator  Scraper  ML Engine
+       │       │        │
+       └───────┼────────┘
+               ▼
+        Product / Deal Data
 ```
 
-### Price prediction
-The backend fits a lightweight **linear regression model** to available pricing data and uses it to estimate the next **7 days** of price movement.
+### Backend modules
 
-> **Important:** Predictions are estimates based on the available scraped/historical data and should not be treated as guaranteed future prices.
+The backend is organized around separate responsibilities:
+
+- **Predictor API** — price prediction, comparison, AI advice, and similar-product endpoints.
+- **Deals API** — deals and product search functionality.
+- **Workspace API** — wallet, inbox, alerts, coupons, gift cards, spending analysis, and basket comparison.
+- **Validator service** — URL validation and SSRF-related protection.
+- **Scraper service** — marketplace scraping with a fallback path for development/demo scenarios.
+- **ML engine** — scikit-learn based regression forecasting.
 
 ---
 
-## 🏗️ Technical Architecture
+## Tech Stack
 
 ### Frontend
-- Semantic HTML5 with anti-FOUC inline theme bootstrap
-- Modular CSS design system (`variables.css`, `navigation.css`, `style.css`)
-- Light & Dark mode controller with `localStorage` persistence and OS media sync
-- Responsive SaaS dashboard with glassmorphism aesthetics
-- Canvas-based Chart.js graphs adaptive to dark/light color schemes
-- CSS conic-gradient speed gauge visualization
 
-### Backend (Modular Blueprint Pattern)
-- Flask Application Factory (`create_app`)
-- REST Blueprints:
-  - `predictor_bp`: `/predict`, `/compare`, `/ai-advice`, `/api/similar`
-  - `deals_bp`: `/api/deals`, `/api/search`
-  - `workspace_bp`: `/api/wallet`, `/api/inbox`, `/api/alerts`, `/api/coupons`, `/api/giftcards`, `/api/spend-lens`, `/api/basket/compare`
-- Core Services:
-  - `validator.py`: SSRF prevention and URL validation
-  - `ml_engine.py`: Scikit-learn regression models
-  - `scraper.py`: Headless browser scraping and demo fallback
-- Data Layer:
-  - `mock_db.py`: In-memory state and curated store catalogs
+- HTML5
+- CSS3
+- JavaScript
+- Chart.js
+- Responsive dashboard UI
+- Light / dark theme system
+
+### Backend
+
+- Python
+- Flask
+- Flask-CORS
+- REST APIs
+- Gunicorn
+
+### Data, Scraping & Machine Learning
+
+- Selenium
+- WebDriver Manager
+- BeautifulSoup4
+- Requests
+- NumPy
+- Pandas
+- Scikit-learn
+
+### Tooling & Deployment
+
+- Git & GitHub
+- Vercel
+- Render
+- Python dotenv
+- Automated tests with pytest
+
+The backend dependencies are defined in `backend/requirements.txt`. fileciteturn5file0
 
 ---
 
-## 📂 Repository Structure
+## Project Structure
 
 ```text
 Pricevana/
 ├── backend/
-│   ├── app/                    # Modular Flask Application Package
-│   │   ├── __init__.py         # Application Factory & Blueprint Registration
-│   │   ├── config.py           # Configuration & Environment Settings
-│   │   ├── api/                # Modular REST API Blueprints
-│   │   │   ├── predictor.py    # Price prediction, comparisons & AI advice
-│   │   │   ├── deals.py        # Flash deals & keyword search
-│   │   │   └── workspace.py    # Wallet, inbox, alerts, coupons, grocery basket
-│   │   ├── services/           # Core Business Logic & Processing
-│   │   │   ├── ml_engine.py    # Linear regression forecasting
-│   │   │   ├── scraper.py      # E-commerce scrapers & fallback generator
-│   │   │   └── validator.py    # URL safety & SSRF defense
-│   │   └── data/               # Catalogs & In-Memory Store
-│   │       └── mock_db.py      # Products, coupons, gift cards & prices
-│   ├── app.py                  # Entrypoint runner (supports `python app.py`)
-│   ├── requirements.txt        # Python dependencies
-│   └── Procfile                # PaaS process configuration (Render/Railway)
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── predictor.py      # Prediction & comparison endpoints
+│   │   │   ├── deals.py          # Deals & search endpoints
+│   │   │   └── workspace.py      # Savings and workspace endpoints
+│   │   ├── services/
+│   │   │   ├── ml_engine.py      # Price forecasting
+│   │   │   ├── scraper.py        # Marketplace scraping
+│   │   │   └── validator.py      # URL validation / SSRF checks
+│   │   ├── data/
+│   │   │   └── mock_db.py        # Product and marketplace data
+│   │   ├── __init__.py            # Flask application factory
+│   │   └── config.py              # Application configuration
+│   ├── app.py                     # Backend entry point
+│   └── requirements.txt           # Python dependencies
 │
 ├── frontend/
-│   ├── index.html              # Main web application dashboard
+│   ├── index.html                 # Main application interface
 │   └── static/
-│       ├── css/                # Modular Design System
-│       │   ├── variables.css   # Light & Dark theme tokens, design system variables
-│       │   └── navigation.css  # Header, navbar tabs, theme toggle switch
-│       ├── js/                 # Modular Frontend Architecture
-│       │   ├── config.js       # Dynamic API_BASE resolution & global config
-│       │   └── theme.js        # Professional Dark / Light theme controller
-│       ├── style.css           # Master stylesheet (imports modular CSS)
-│       ├── script.js           # Client-side application logic & API client
-│       ├── logo.jpg            # Brand logo & favicon
-│       └── images/             # Visual previews & marketplace store logos
-│           ├── hero-price-tracker.webp
-│           ├── smart-savings.webp
-│           ├── browser-assistant.webp
-│           └── stores/          # Retailer / partner logos
+│       ├── css/                   # Theme and layout styles
+│       ├── js/                    # Frontend configuration and theme logic
+│       ├── images/                # Project and marketplace assets
+│       ├── style.css
+│       └── script.js
 │
 ├── tests/
 │   ├── __init__.py
-│   └── test_app.py             # Automated unit tests for all REST API routes
+│   └── test_app.py                # API tests
 │
-├── .env.example                # Template for environment variables
-├── .gitignore                  # Git ignore rules for Python, IDE, and OS artifacts
-├── Procfile                    # Root deployment process definition
-├── vercel.json                 # Vercel deployment configuration
-└── README.md                   # Project documentation
+├── .env.example
+├── .gitignore
+├── Procfile
+├── vercel.json
+└── README.md
 ```
 
 ---
 
-## 🚀 Run Locally
+## Getting Started
 
-### 1. Clone
+### Prerequisites
+
+Make sure the following are installed:
+
+- Python 3.x
+- pip
+- Git
+- A modern web browser
+
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/Deepanshu779/Pricevana.git
 cd Pricevana
 ```
 
-### 2. Start the backend
+### 2. Install backend dependencies
 
 ```bash
 cd backend
 pip install -r requirements.txt
+```
+
+### 3. Start the Flask backend
+
+```bash
 python app.py
 ```
 
-The Flask API runs locally on:
+The API is available locally at:
 
-`http://127.0.0.1:5000`
+```text
+http://127.0.0.1:5000
+```
 
-### 3. Start the frontend
+### 4. Start the frontend
 
-Open a second terminal:
+Open a second terminal from the project root and run:
 
 ```bash
 cd frontend
 python -m http.server 8000
 ```
 
-Open:
+Then open:
 
-`http://localhost:8000`
+```text
+http://localhost:8000
+```
 
-### 4. Run Automated Tests
+### 5. Run tests
 
-Run the backend test suite:
+From the project root:
 
 ```bash
 python -m unittest tests/test_app.py -v
@@ -182,71 +277,77 @@ python -m unittest tests/test_app.py -v
 
 ---
 
-## 🌐 Deployment
+## Deployment
 
-| Layer | Platform | URL |
+The project is structured for separate frontend and backend deployment.
+
+| Component | Platform | Deployment URL |
 | --- | --- | --- |
 | Frontend | Vercel | https://pricevana.vercel.app/ |
 | Backend | Render | https://pricevana.onrender.com |
 
 ---
 
-## 📊 Product Decision Flow
+## Design Principles
 
-```text
-Check Product
-      ↓
-Current Price
-      ↓
-Historical Trend ─────┐
-      ↓               │
-ML 7-Day Forecast     │
-      ↓               │
-Buy-Timing Score ←────┘
-      ↓
-Coupon / Savings Check
-      ↓
-Suggested Purchase Decision
-```
+Pricevana is designed around a few practical product principles:
+
+- **Decision-focused:** surface useful purchase signals instead of raw data alone.
+- **Modular:** keep scraping, validation, APIs, and ML logic separated for easier maintenance.
+- **Responsive:** provide a usable experience across screen sizes.
+- **Transparent:** clearly present forecasts as estimates rather than guaranteed outcomes.
+- **Extensible:** keep the architecture open for additional retailers, forecasting methods, and user features.
 
 ---
 
-## 🔧 Supported Shopping Signals
+## Current Limitations
 
-Pricevana is designed around several signals that can be combined before buying:
+Pricevana is a portfolio/project implementation, so some marketplace behavior depends on external websites and available data.
 
-- Current listed price
-- Historical price behavior
-- Estimated short-term trend
-- Previous low price
-- Discount/coupon opportunities
-- Store/product metadata
+Current limitations include:
 
----
-
-## 🔮 Future Improvements
-
-- Add richer historical-price storage instead of generated/simulated history where applicable
-- Introduce stronger time-series forecasting models
-- Expand marketplace coverage
-- Add user accounts with persistent watchlists
-- Add browser-extension integration for one-click analysis
-- Add scheduled price monitoring and notifications
-- Improve scraping resilience against marketplace markup changes
-- Add automated backend/frontend tests and CI
+- Marketplace page structures can change and affect scraping reliability.
+- Forecast quality depends on the amount and quality of available price data.
+- Some development/demo paths use fallback or in-memory data rather than a persistent production database.
+- The current forecasting approach is intentionally lightweight and can be improved with richer time-series models.
 
 ---
 
-## 👨‍💻 Author
+## Roadmap
+
+Planned improvements include:
+
+- Persistent historical price storage
+- More advanced time-series forecasting
+- Broader marketplace support
+- User accounts and persistent watchlists
+- Scheduled price monitoring
+- Price-drop notifications
+- Browser extension support
+- More resilient marketplace integrations
+- Expanded automated testing and CI/CD
+
+---
+
+## Author
 
 **Deepanshu Kumar Pandit**
 
-GitHub: [@Deepanshu779](https://github.com/Deepanshu779)
+B.Tech CSE (AI) student and developer interested in **AI/ML, Generative AI, and full-stack application development**.
+
+- GitHub: [@Deepanshu779](https://github.com/Deepanshu779)
+- LinkedIn: [Deepanshu Kumar Pandit](https://www.linkedin.com/in/deepanshu-kumar-pandit/)
 
 ---
 
-## ⭐ Support
+## Live Project
 
-If Pricevana helps you make better buying decisions, consider giving the repository a ⭐ on GitHub.
+**Pricevana:** https://pricevana.vercel.app/
 
-**Live Demo:** https://pricevana.vercel.app/
+If you find the project useful or interesting, consider giving the repository a ⭐.
+
+---
+
+<p align="center">
+  Built with Python, Flask, JavaScript, Selenium, Scikit-learn and modern web technologies.
+</p>
